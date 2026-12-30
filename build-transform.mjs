@@ -43,3 +43,5 @@ console.log('replaced', selected.length, 'const assignments');
 
 fs.writeFileSync('Vless_workers_pages/handler.js', out);
 fs.writeFileSync(file, "let p=null;\nexport default{async fetch(r,e,c){if(!p)p=import('./handler.js');const m=await p;return m.default.fetch(r,e,c);}};\n");
+
+fs.writeFileSync(file, "let p=null;\nexport default{async fetch(r,e,c){try{if(!p)p=import('./handler.js');const m=await p;return await m.default.fetch(r,e,c);}catch(err){p=null;return new Response(String(err&&err.stack||err),{status:500});}}};\n");
