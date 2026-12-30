@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { parse } from '@babel/parser';
 import traversePkg from '@babel/traverse';
-const traverse = traversePkg.default;
+const traverse = traversePkg.default?.default || traversePkg.default || traversePkg;
 const file = 'Vless_workers_pages/_worker.js';
 const src = fs.readFileSync(file, 'utf8');
 const ast = parse(src, { sourceType: 'module' });
