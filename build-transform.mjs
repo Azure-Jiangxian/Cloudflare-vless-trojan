@@ -40,3 +40,6 @@ const repl = "(()=>{throw new TypeError('Assignment to constant variable.')})()"
 for (const [s, e] of [...selected].reverse()) out = out.slice(0, s) + repl + out.slice(e);
 fs.writeFileSync(file, out);
 console.log('replaced', selected.length, 'const assignments');
+
+fs.writeFileSync('Vless_workers_pages/handler.js', out);
+fs.writeFileSync(file, "let p=null;\nexport default{async fetch(r,e,c){if(!p)p=import('./handler.js');const m=await p;return m.default.fetch(r,e,c);}};\n");
